@@ -1,0 +1,17 @@
+[email]
+hypothesis = "An email increases 14-day spend per assigned customer."
+population = "Prior-year buyers, randomized customer, no visit requirement"
+window = 14
+control = "No E-Mail"
+treatments = ["Mens E-Mail","Womens E-Mail"]
+allocation = [0.3333333333333333,0.3333333333333333,0.3333333333333333]
+primary = "revenue"
+secondary = ["conversion","visit"]
+baseline = ["history","recency","newbie","mens","womens"]
+mde = 0.30
+minimum = 0.15
+alpha = 0.05
+power = 0.80
+margin = 0.40
+cost = 0.02
+profit_floor = 0.03
