@@ -30,7 +30,7 @@ def diagnostics(d: pd.DataFrame, plan: dict) -> dict:
     p = srm(counts, plan["allocation"]) if counts.sum() else 0.0
     if p < 0.001:
         issues.append("Sample ratio mismatch")
-    metrics = [plan["primary"], *plan["secondary"]]
+    metrics = [m for m in [plan["primary"], *plan["secondary"]] if m not in ("aov", "return_rate")]
     if "profit" in d:
         metrics += ["profit", "orders", "returns"]
     miss = d[metrics].isna().any(axis=1)

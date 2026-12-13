@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img">
+<title>Checkout completion by preferred device</title>
+<rect width="900" height="260" rx="10" fill="#f4f7f9"/>
+<g font-family="Arial, sans-serif" fill="#123448">
+<text x="24" y="33" font-size="21" font-weight="700" fill="#123448">Checkout completion by preferred device</text>
+<text x="24" y="57" font-size="14" font-weight="400" fill="#476275">Synthetic randomized test  /  95% intervals in percentage points  /  Device splits are exploratory</text>
+<text x="655" y="85" font-size="13" font-weight="600" fill="#123448">Change    [ lower, upper ]</text>
+<text x="201.0" y="85" font-size="13" font-weight="600" fill="#123448">0</text>
+<path d="M205.0,91 V246" stroke="#718894" stroke-dasharray="4,4"/>
+<text x="24" y="120" font-size="15" font-weight="600" fill="#123448">All customers</text>
+<path d="M377.5484866124672, 109 v12 M377.5484866124672,115 H496.33553775488826 M496.33553775488826,109 v12" stroke="#007b70" stroke-width="3"/>
+<circle cx="436.9945985916108" cy="115" r="6" fill="#007b70"/>
+<text x="635" y="120" font-size="14" font-weight="600" fill="#007b70">+4.93 pp   [+3.67 pp, +6.19 pp]</text>
+<text x="24" y="167" font-size="15" font-weight="600" fill="#123448">Desktop</text>
+<path d="M228.1321576094717, 156 v12 M228.1321576094717,162 H410.7197369305782 M410.7197369305782,156 v12" stroke="#007b70" stroke-width="3"/>
+<circle cx="319.48771655765586" cy="162" r="6" fill="#007b70"/>
+<text x="635" y="167" font-size="14" font-weight="600" fill="#007b70">+2.43 pp   [+0.49 pp, +4.37 pp]</text>
+<text x="24" y="214" font-size="15" font-weight="600" fill="#123448">Mobile</text>
+<path d="M444.04362352557143, 203 v12 M444.04362352557143,209 H600.0 M600.0,203 v12" stroke="#007b70" stroke-width="3"/>
+<circle cx="522.1455331890968" cy="209" r="6" fill="#007b70"/>
+<text x="635" y="214" font-size="14" font-weight="600" fill="#007b70">+6.74 pp   [+5.08 pp, +8.40 pp]</text>
+</g></svg>

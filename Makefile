@@ -17,3 +17,9 @@ test:
 	$(PYTHON) -m pytest -q
 app:
 	$(PYTHON) -m streamlit run dashboard/app.py
+.PHONY: simulate validate
+simulate:
+	$(LAB) simulate checkout
+	$(LAB) simulate shipping
+validate:
+	$(LAB) validate

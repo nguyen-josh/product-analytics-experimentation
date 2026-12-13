@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 213" role="img">
+<title>Two-week revenue per assigned customer</title>
+<rect width="900" height="213" rx="10" fill="#f4f7f9"/>
+<g font-family="Arial, sans-serif" fill="#123448">
+<text x="24" y="33" font-size="21" font-weight="700" fill="#123448">Two-week revenue per assigned customer</text>
+<text x="24" y="57" font-size="14" font-weight="400" fill="#476275">Hillstrom randomized trial  /  USD versus no email  /  97.5% intervals for the two primary contrasts</text>
+<text x="655" y="85" font-size="13" font-weight="600" fill="#123448">Change    [ lower, upper ]</text>
+<text x="201.0" y="85" font-size="13" font-weight="600" fill="#123448">0</text>
+<path d="M205.0,91 V199" stroke="#718894" stroke-dasharray="4,4"/>
+<text x="24" y="120" font-size="15" font-weight="600" fill="#123448">Mens E-Mail</text>
+<path d="M365.1993443055494, 109 v12 M365.1993443055494,115 H600.0 M600.0,109 v12" stroke="#007b70" stroke-width="3"/>
+<circle cx="482.5996721527747" cy="115" r="6" fill="#007b70"/>
+<text x="635" y="120" font-size="14" font-weight="600" fill="#007b70">+0.770   [+0.444, +1.095]</text>
+<text x="24" y="167" font-size="15" font-weight="600" fill="#123448">Womens E-Mail</text>
+<path d="M252.69757535616034, 156 v12 M252.69757535616034,162 H463.38851448755076 M463.38851448755076,156 v12" stroke="#007b70" stroke-width="3"/>
+<circle cx="358.04304492185554" cy="162" r="6" fill="#007b70"/>
+<text x="635" y="167" font-size="14" font-weight="600" fill="#007b70">+0.424   [+0.132, +0.717]</text>
+</g></svg>
