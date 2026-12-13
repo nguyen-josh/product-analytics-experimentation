@@ -25,6 +25,10 @@ def setup():
     h3{letter-spacing:-.02em}
     .brand{display:flex;align-items:center;gap:11px;color:#113348;font-size:23px;
         font-weight:760;letter-spacing:-1px;margin:0 0 22px;}
+    .brand:before{content:"";display:block;width:34px;height:34px;border-radius:10px;
+        background:linear-gradient(white,white) 8px 17px / 4px 9px no-repeat,
+        linear-gradient(white,white) 15px 8px / 4px 18px no-repeat,
+        linear-gradient(white,white) 22px 12px / 4px 14px no-repeat,#087f76}
     .kicker{color:#42657a;letter-spacing:1.5px;font-weight:700;font-size:11px;text-transform:uppercase;}
     .source{display:inline-flex;align-items:center;gap:8px;border-radius:6px;
         padding:5px 10px;background:#e4f4ef;font-weight:650;font-size:13px;color:#086357;}

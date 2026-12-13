@@ -29,10 +29,7 @@ pages = {
 }
 active = st.navigation(pages, position="hidden")
 with st.sidebar:
-    st.html("""<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34">
-    <rect width="34" height="34" rx="10" fill="#087F76"/>
-    <path d="M9 23V17M17 23V8M25 23V13" stroke="white" stroke-width="4" stroke-linecap="round"/>
-    </svg>Commerce Lab</div>""")
+    st.html('<div class="brand">Commerce Lab</div>')
     for label, group in pages.items():
         st.html(f'<div class="kicker">{label}</div>')
         for page in group:

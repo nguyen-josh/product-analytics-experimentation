@@ -49,6 +49,10 @@ def diagnostics(d: pd.DataFrame, plan: dict) -> dict:
             issues.append("Assignment and exposure disagree")
         if (d.logged_orders != d.orders).any():
             issues.append("Purchase logs disagree with order ledger")
+    if "logged_orders" in d:
+        mismatch = (d.logged_orders != d.orders).groupby(d.arm).mean().to_dict()
+    else:
+        mismatch = None
     imbalance = {}
     for arm in arms[1:]:
         x = d.loc[d.arm == plan["control"], plan["baseline"]]
@@ -70,6 +74,7 @@ def diagnostics(d: pd.DataFrame, plan: dict) -> dict:
         srm_p=p,
         missing=miss.groupby(d.arm).mean().to_dict(),
         balance=imbalance,
+        logging_disagreement=mismatch,
         issues=issues,
     )
 
@@ -94,6 +99,8 @@ def decide(primary: dict, econ: dict, guardrail: str, plan: dict) -> str:
         return "Run a new confirmatory test"
     if primary["effect"] < plan["minimum"] or econ["low"] < plan["profit_floor"]:
         return "Iterate and retest"
+    if guardrail == "Unavailable":
+        return "Pilot with a holdout"
     return "Launch in stages"
 
 

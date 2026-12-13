@@ -40,10 +40,10 @@ def decision(r):
         p = row["profit"]
         with st.container(border=True):
             st.markdown(f"**{row['arm']} · {row['recommendation']}**")
-            st.write(
-                f"Contribution per assignment in USD  {p['effect']:+.3f}  [{p['low']:+.3f}, {p['high']:+.3f}]"
+            st.write(f"Contribution per customer  **{p['effect']:+.3f} USD**")
+            st.caption(
+                f"Interval [{p['low']:+.3f}, {p['high']:+.3f}]  ·  Guardrail {row['guardrail'].lower()}"
             )
-            st.caption("Guardrail assessment · " + row["guardrail"])
 
 
 def results():
@@ -52,7 +52,7 @@ def results():
     r = experiment(name)
     c = r["design"]
     trust = r["trust"]
-    heading(selected, r["source"], c["hypothesis"])
+    heading(selected, r["source"], "Hypothesis · " + c["hypothesis"])
     counts = trust["counts"]
     for col, title, val in zip(
         st.columns(4),
@@ -61,7 +61,7 @@ def results():
             f"{sum(counts.values()):,}",
             f"{c['window']} days",
             fmt(trust["srm_p"], ".3f"),
-            "Flagged" if trust["issues"] else "Clear",
+            "Flagged" if trust["issues"] else "No flags",
         ],
     ):
         col.metric(title, val, border=True)
@@ -116,7 +116,8 @@ def results():
     for key in ["p", "adjusted_p"]:
         show[key] = show[key].map(lambda v: fmt(v, ".3g"))
     show["relative"] = show.relative.map(lambda v: fmt(v, "+.1%"))
-    st.dataframe(show, hide_index=True)
+    show["metric"] = show.metric.str.replace("_", " ").str.title()
+    st.dataframe(show.rename(columns=lambda x: x.replace("_", " ").title()), hide_index=True)
     st.caption(
         f"{c['population']}. Useful primary gain {c['minimum']:.3f}. Minimum lower contribution bound USD {c['profit_floor']:.2f}. Margin {c['margin']:.0%}, per-person cost USD {c['cost']:.2f}."
     )
@@ -356,7 +357,7 @@ def cases():
             st.caption(
                 "The historical store motivates the question only. The treatment effect comes entirely from a synthetic test."
             )
-        st.write(r["design"]["hypothesis"])
+        st.write("Hypothesis · " + r["design"]["hypothesis"])
         decision(r)
         if "exploratory" in r:
             h = pd.DataFrame(r["exploratory"]).T.reset_index(names="segment")
@@ -380,6 +381,11 @@ def cases():
         return
     labels, _, d = data()
     st.subheader(labels["hillstrom.raw"])
+    if experiment("email")["trust"]["issues"]:
+        st.warning(
+            "Review the assignment and outcome diagnostics before fitting a targeting policy."
+        )
+        return
     p = policy(d)
     st.caption(
         f"{p['model']} T-learner · {p['sizes'][0]:,} training / {p['sizes'][1]:,} validation / {p['sizes'][2]:,} evaluation · cost USD {p['cost']:.2f} · margin {p['margin']:.0%}"

@@ -79,7 +79,7 @@ def performance():
             go.Scatter(
                 x=g[by],
                 y=g[metric],
-                mode="lines",
+                mode="lines" if len(g) > 1 else "markers",
                 line=dict(color=TEAL, width=2.6),
                 fill="tozeroy",
                 fillcolor="rgba(8,127,118,.08)",
@@ -121,10 +121,28 @@ def performance():
     ].copy()
     if prior:
         back = breakdown(prev, by).set_index(by).revenue
-        display = display.set_index(by)
-        display["revenue change"] = display.revenue.sub(back, fill_value=0).reindex(display.index)
+        # Retain segments that disappeared entirely during the current period.
+        display = display.set_index(by).reindex(
+            display[by].tolist() + list(back.index.difference(display[by]))
+        )
+        for key in ["revenue", "users", "sessions", "orders"]:
+            display[key] = display[key].fillna(0)
+        display["revenue change"] = display.revenue.sub(back, fill_value=0)
         display = display.reset_index()
-    st.dataframe(display.iloc[::-1], hide_index=True)
+    for key in ["users", "sessions", "orders"]:
+        display[key] = display[key].map(lambda v: fmt(v, ",.0f"))
+    display["conversion"] = display.conversion.map(lambda v: fmt(v, ".2%"))
+    for key in ["revenue", "rpu", "aov", "revenue change"]:
+        if key in display:
+            display[key] = display[key].map(
+                lambda v: "$" + fmt(v, ",.2f") if np.isfinite(v) else "—"
+            )
+    st.dataframe(
+        display.iloc[::-1].rename(
+            columns=lambda x: x.title() if x not in ["aov", "rpu"] else x.upper()
+        ),
+        hide_index=True,
+    )
     st.caption(
         "RPU is revenue per active user. AOV is revenue per order. Users may appear in multiple segments. Views count "
         + ("page views." if long else "product view events.")
@@ -185,9 +203,13 @@ def journey():
         plot(fig, 270)
     with right.container(border=True):
         st.subheader("Sessions by stage")
-        st.dataframe(f[["step", "sessions", "lost"]].rename(columns=str.title), hide_index=True)
+        stages = f[["step", "sessions", "lost"]].copy()
+        for key in ["sessions", "lost"]:
+            stages[key] = stages[key].map(lambda value: fmt(value, ",.0f"))
+        st.dataframe(stages.rename(columns=str.title), hide_index=True)
     st.caption(
-        f"{len(s) - total:,} sessions without a recorded start. {int((s.purchased & (s.stage < len(f))).sum()):,} purchasing sessions fell outside the complete path. "
+        (f"{len(s) - total:,} sessions without a recorded start. " if long else "")
+        + f"{int((s.purchased & (s.stage < len(f))).sum()):,} purchasing sessions fell outside the complete path. "
         + (
             "This extract requires shipping and payment details."
             if long

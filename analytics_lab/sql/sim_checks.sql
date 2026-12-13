@@ -28,3 +28,6 @@ union all select 'unmatched purchase event',count(*) from
 union all select 'ledger mismatch',count(*) from observed o left join totals using(uid)
 where revenue is null or abs(revenue-coalesce(gross,0))>0.00001 or orders<>coalesce(amount,0)
 or returns<>coalesce(refunds,0) or abs(profit+intervention-coalesce(contribution,0))>0.00001
+union all select 'assignment and outcome do not match', count(*) from observed anti join assigns using(uid,arm,assigned_at)
+union all select 'unmatched return flag',count(*) from ledger l
+where returned <> exists(select 1 from ev e where e.sid=l.sid and e.uid=l.uid and e.event='return')

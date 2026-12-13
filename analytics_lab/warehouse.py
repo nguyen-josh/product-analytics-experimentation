@@ -79,7 +79,7 @@ EVENTS = [
         "error",
         "malformed events",
         """select count(*) from ga4.events where ts is null or event_name is null
-or not regexp_full_match(event_name,'[a-zA-Z_][a-zA-Z_0-9]*') or event_day is null or event_day not between date '2020-11-01' and date '2021-01-31'""",
+or not regexp_full_match(event_name,'[a-zA-Z_][a-zA-Z_0-9]*') or event_day is null or abs(date_diff('day',event_day,ts::date))>1 or event_day not between date '2020-11-01' and date '2021-01-31'""",
     ),
     (
         "warn",
@@ -95,6 +95,12 @@ or not regexp_full_match(event_name,'[a-zA-Z_][a-zA-Z_0-9]*') or event_day is nu
         "warn",
         "repeated transaction ids",
         "select count(order_id)-count(distinct order_id) from ga4.events where event_name='purchase'",
+    ),
+    (
+        "warn",
+        "repeated event signatures",
+        """select coalesce(sum(n-1),0) from
+       (select count(*) as n from ga4.events group by uid,sid,ts,event_name having count(*)>1)""",
     ),
     ("warn", "missing revenue", "select count(*) from ga4.orders where revenue is null"),
     ("error", "order keys", "select count(*)-count(distinct order_id) from ga4.orders"),

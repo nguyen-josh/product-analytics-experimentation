@@ -99,3 +99,35 @@ def test_invalid_input_rolls_back(tmp_path):
     with pytest.raises(ValueError, match="incomplete release"):
         build(db, hillstrom=tmp_path / "bad.csv")
     assert len(load(db)[1]) == len(old)
+
+
+def test_download_preserves_previous_file_on_corruption(tmp_path):
+    from analytics_lab.ingest import digest, download
+
+    target = tmp_path / "cache.csv"
+    target.write_text("previous")
+    file = tmp_path / "source.csv"
+    file.write_text("verified")
+    with pytest.raises(ValueError, match="checksum"):
+        download(file.as_uri(), "incorrect", target)
+    assert target.read_text() == "previous"
+    download(file.as_uri(), digest(file), target)
+    assert target.read_text() == "verified"
+
+
+def test_real_labels_never_used_in_default_mode(tmp_path):
+    import json
+
+    from analytics_lab.reporting import report
+
+    db = tmp_path / "demo.duckdb"
+    build(db)
+    report(db, tmp_path)
+    for name in ["store", "email"]:
+        output = json.loads((tmp_path / f"{name}.json").read_text())
+        assert output["source"].startswith("Fixture")
+    with duckdb.connect(str(db)) as con:
+        assert (
+            con.sql("select sum(units) from ga4.products").fetchall()
+            == con.sql("select count(*) from ga4.orders").fetchall()
+        )

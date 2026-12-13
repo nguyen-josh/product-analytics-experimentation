@@ -1,5 +1,6 @@
 """Persist simulated observations, audit the ledger and report validation separately."""
 
+import json
 from itertools import product
 from pathlib import Path
 
@@ -70,6 +71,21 @@ def run(
     # Name and scenario have been validated by simulate.
     with duckdb.connect(str(db)) as con:
         con.execute("begin transaction; create schema if not exists sim")
+        con.execute("""create table if not exists sim.experiments (
+            experiment_id varchar primary key, scenario varchar, hypothesis varchar,
+            population varchar, primary_metric varchar, window_days int, settings json)""")
+        con.execute(
+            "insert or replace into sim.experiments values (?, ?, ?, ?, ?, ?, ?)",
+            [
+                identifier,
+                scenario,
+                cfg["hypothesis"],
+                cfg["population"],
+                cfg["primary"],
+                cfg["window"],
+                json.dumps(cfg),
+            ],
+        )
         for table in ("assignments", "events", "orders", "outcomes"):
             con.register("observations", getattr(s, table))
             con.execute(f"create or replace table sim.{identifier}_{table} as from observations")

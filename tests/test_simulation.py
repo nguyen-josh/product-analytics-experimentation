@@ -84,3 +84,22 @@ def test_validation_smoke_and_recovery():
     trials = replay(24).query("metric=='conversion' and not cuped")
     assert abs(trials.error.mean()) < 0.02
     assert trials.covered.mean() > 0.70
+
+
+def test_scenario_isolation_and_separate_oracle(tmp_path):
+    import duckdb
+
+    from analytics_lab.runs import run
+
+    db = tmp_path / "store.duckdb"
+    for scenario in ["clean", "conflict", "clean"]:
+        report = run("checkout", scenario, db, tmp_path, customers=1600)
+        assert bool(report["decisions"]) == (scenario == "clean")
+    with duckdb.connect(str(db)) as con:
+        assert con.sql("select count(*) from sim.experiments").fetchall() == [(2,)]
+        assert (
+            con.sql("""select count(*) from information_schema.columns
+            where table_schema='sim' and (column_name like '%_expected' or column_name like '%_realized')""").fetchall()
+            == [(0,)]
+        )
+    assert (tmp_path / "oracle" / "checkout_clean.parquet").is_file()
