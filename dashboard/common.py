@@ -41,6 +41,11 @@ def setup():
     [data-testid="stSidebar"] .kicker{padding:1rem 0 .2rem}
     .note{border-left:3px solid #087F76;padding:.78rem 1rem;color:#193F47;
         background:#eef8f6;font-size:.99rem;border-radius:0 7px 7px 0;}
+    @media (max-width: 850px) {
+        .stMainBlockContainer {padding-top:4.75rem}
+        h1 {font-size:2rem;overflow-wrap:anywhere}
+        .source {font-size:12px}
+    }
     </style>""")
 
 
