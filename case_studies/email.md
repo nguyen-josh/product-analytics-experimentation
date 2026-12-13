@@ -41,6 +41,6 @@ Incremental contribution equals margin times incremental spend minus send cost. 
 
 For a **hypothetical 10,000 comparable recipients**, the men's email projects $7,698 additional revenue and $2,879 additional contribution [$1,577, $4,182]. These projections assume stable response and exclude fixed creative costs. Do not add both campaign gains, annualize them or infer lifetime value.
 
-Choose a limited rollout against a fresh holdout, pre-register the head-to-head contrast, and measure unsubscribes, fatigue and displaced future purchases. The evidence comes from one historical population. An additional targeting analysis should beat an untargeted creative on unseen customers before adding operational complexity.
+Choose a limited rollout against a fresh holdout, pre-register the head-to-head contrast, and measure unsubscribes, fatigue and displaced future purchases. The evidence comes from one historical population. An additional [targeting analysis](targeting.md) should beat an untargeted creative on unseen customers before adding operational complexity.
 
 Run `make real` and inspect `reports/email.json` for full estimates, denominators and diagnostics.

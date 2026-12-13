@@ -28,6 +28,7 @@ def main() -> None:
     sim.add_argument("--customers", type=int)
     lab = commands.add_parser("validate", help="Repeat calibrated trials and score oracle recovery")
     lab.add_argument("--reps", type=int, default=400)
+    commands.add_parser("policy", help="Evaluate the multi-arm email targeting policy")
     args = parser.parse_args()
     folder = Path("reports")
     if args.command == "fetch":
@@ -36,6 +37,13 @@ def main() -> None:
         warehouse.build(ga4=args.ga4, hillstrom=args.hillstrom, marts=args.marts)
     elif args.command == "report":
         reporting.report()
+    elif args.command == "policy":
+        from .targeting import targeting
+
+        labels, _, customers = warehouse.load()
+        reporting.save(
+            folder / "policy.json", dict(source=labels["hillstrom.raw"], **targeting(customers))
+        )
     elif args.command == "simulate":
         options = {
             k: v for k, v in vars(args).items() if k in ("seed", "customers") and v is not None

@@ -1,42 +1,44 @@
-"""Streamlit entry point. Run with python -m streamlit run dashboard/app.py."""
+"""Run from the repository root with python -m streamlit run dashboard/app.py."""
 
-import pandas as pd
-import plotly.express as px
 import streamlit as st
 
-from analytics_lab.experiments import design, evaluate
-from analytics_lab.product import breakdown, funnel, kpis, retention
-from analytics_lab.warehouse import DB, load
+from analytics_lab.warehouse import DB
+from dashboard import research, store
+from dashboard.common import setup
 
-st.set_page_config(page_title="Commerce Lab", layout="wide")
+setup()
+groups = {
+    "Product analytics": [
+        (store.performance, "Performance", "space_dashboard"),
+        (store.journey, "Customer journey", "filter_alt"),
+        (store.cohorts, "Retention", "calendar_month"),
+    ],
+    "Experimentation": [
+        (research.results, "Experiment results", "experiment"),
+        (research.planning, "Power calculator", "calculate"),
+        (research.lab, "Simulation lab", "science"),
+    ],
+    "Decisions": [(research.cases, "Case studies", "auto_stories")],
+}
+pages = {
+    label: [
+        st.Page(fn, title=title, icon=f":material/{icon}:", url_path=fn.__name__)
+        for fn, title, icon in items
+    ]
+    for label, items in groups.items()
+}
+active = st.navigation(pages, position="hidden")
+with st.sidebar:
+    st.html("""<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34">
+    <rect width="34" height="34" rx="10" fill="#087F76"/>
+    <path d="M9 23V17M17 23V8M25 23V13" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </svg>Commerce Lab</div>""")
+    for label, group in pages.items():
+        st.html(f'<div class="kicker">{label}</div>')
+        for page in group:
+            st.page_link(page, width="stretch")
+    st.divider()
 if not DB.exists():
-    st.info("Run make demo from the project root to create the local warehouse.")
+    st.info("Run make demo from the project root to create a local warehouse.")
     st.stop()
-
-
-@st.cache_data(show_spinner=False)
-def data(version: int):
-    return load()
-
-
-labels, s, d = data(DB.stat().st_mtime_ns)
-page = st.sidebar.radio("Commerce Lab", ["Performance", "Journey", "Retention", "Experiments"])
-st.title(page)
-if page == "Experiments":
-    st.caption(labels["hillstrom.raw"])
-    r = evaluate(d, design("email"))
-    st.write(r["design"]["hypothesis"])
-    st.write(r["trust"])
-    st.dataframe(pd.DataFrame(r["estimates"]))
-    st.write(r["decisions"])
-else:
-    st.caption(labels["ga4.raw"])
-    if page == "Performance":
-        k = kpis(s)
-        for col, name in zip(st.columns(4), ["users", "sessions", "orders", "revenue"]):
-            col.metric(name.title(), f"{k[name]:,.0f}")
-        st.plotly_chart(px.line(breakdown(s, "day"), x="day", y="revenue"))
-    elif page == "Journey":
-        st.dataframe(funnel(s, "published" in labels["ga4.raw"]))
-    else:
-        st.plotly_chart(px.imshow(retention(s)[0], aspect="auto"))
+active.run()

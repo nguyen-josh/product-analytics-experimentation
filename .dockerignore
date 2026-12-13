@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!analytics_lab/
+!analytics_lab/**
+!config/
+!config/**
+!dashboard/
+!dashboard/**
+!.streamlit/
+!.streamlit/config.toml
+**/__pycache__/
+**/secrets.toml
